@@ -1,0 +1,23 @@
+medical_bills.form:
+  path: '/medical-bills'
+  defaults:
+    _form: '\Drupal\medical_bills\Form\MedicalBillsForm'
+    _title: 'Medical Bills Tracker'
+  requirements:
+    _access: 'TRUE'
+
+medical_bills.summary:
+  path: '/medical-bills/summary'
+  defaults:
+    _controller: '\Drupal\medical_bills\Controller\MedicalBillsController::summary'
+    _title: 'Your Medical Bills Summary'
+  requirements:
+    _access: 'TRUE'
+
+medical_bills.csv:
+  path: '/medical-bills/download-csv'
+  defaults:
+    _controller: '\Drupal\medical_bills\Controller\MedicalBillsController::downloadCsv'
+    _title: 'Download CSV'
+  requirements:
+    _access: 'TRUE'

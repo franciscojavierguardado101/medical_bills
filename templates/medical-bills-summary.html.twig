@@ -1,0 +1,115 @@
+{#
+/**
+ * @file
+ * Template for Medical Bills summary page.
+ */
+#}
+<div class="mb-summary">
+
+  <div class="mb-summary__header">
+    <h2 class="mb-summary__title">{{ 'Medical Bills Summary'|t }}</h2>
+    <a href="/medical-bills/download-csv" class="mb-btn-download">
+      ⬇ {{ 'Download CSV'|t }}
+    </a>
+  </div>
+
+  {# Patient Info #}
+  <div class="mb-summary__section mb-patient-card">
+    <h3 class="mb-summary__section-title">{{ 'Patient Information'|t }}</h3>
+    <div class="mb-patient-grid">
+      <div class="mb-patient-field">
+        <span class="mb-label">{{ 'Full Name'|t }}</span>
+        <span class="mb-value">{{ patient.full_name }}</span>
+      </div>
+      <div class="mb-patient-field">
+        <span class="mb-label">{{ 'Date of Birth'|t }}</span>
+        <span class="mb-value">{{ patient.dob }}</span>
+      </div>
+      <div class="mb-patient-field">
+        <span class="mb-label">{{ 'Phone'|t }}</span>
+        <span class="mb-value">{{ patient.phone }}</span>
+      </div>
+      <div class="mb-patient-field">
+        <span class="mb-label">{{ 'Insurance Provider'|t }}</span>
+        <span class="mb-value">{{ patient.insurance_provider }}</span>
+      </div>
+      <div class="mb-patient-field">
+        <span class="mb-label">{{ 'Insurance ID'|t }}</span>
+        <span class="mb-value">{{ patient.insurance_id }}</span>
+      </div>
+    </div>
+  </div>
+
+  {# Totals Banner #}
+  <div class="mb-totals-banner">
+    <div class="mb-total-item mb-total-billed">
+      <span class="mb-total-label">{{ 'Total Billed'|t }}</span>
+      <span class="mb-total-value">${{ total_billed }}</span>
+    </div>
+    <div class="mb-total-item mb-total-covered">
+      <span class="mb-total-label">{{ 'Covered by Insurance'|t }}</span>
+      <span class="mb-total-value">${{ total_covered }}</span>
+    </div>
+    <div class="mb-total-item mb-total-owed">
+      <span class="mb-total-label">{{ 'You Owe'|t }}</span>
+      <span class="mb-total-value">${{ total_owed }}</span>
+    </div>
+  </div>
+
+  {# Visits #}
+  {% for v_idx, visit in visits %}
+    <div class="mb-visit-card">
+      <div class="mb-visit-card__header">
+        <h3 class="mb-visit-card__title">{{ 'Visit'|t }} {{ v_idx + 1 }}</h3>
+        <div class="mb-visit-meta">
+          <span class="mb-visit-date">📅 {{ visit.visit_date }}</span>
+          <span class="mb-visit-doctor">🏥 {{ visit.doctor }}</span>
+          {% if visit.diagnosis %}
+            <span class="mb-visit-diagnosis">🩺 {{ visit.diagnosis }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      {# Charges table #}
+      {% set charges = visit.charges_wrapper.charges %}
+      {% if charges %}
+        <div class="mb-charges-table-wrap">
+          <table class="mb-charges-table">
+            <thead>
+              <tr>
+                <th>{{ 'Service'|t }}</th>
+                <th>{{ 'Billed'|t }}</th>
+                <th>{{ 'Covered'|t }}</th>
+                <th>{{ 'You Owe'|t }}</th>
+                <th>{{ 'Date Paid'|t }}</th>
+                <th>{{ 'Status'|t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for charge in charges %}
+                <tr class="mb-charge-row mb-status--{{ charge.payment_status }}">
+                  <td>{{ charge.service }}</td>
+                  <td>${{ charge.amount_billed|number_format(2) }}</td>
+                  <td>${{ charge.amount_covered|number_format(2) }}</td>
+                  <td class="mb-owed">${{ charge.amount_owed|number_format(2) }}</td>
+                  <td>{{ charge.date_paid ?: '—' }}</td>
+                  <td>
+                    <span class="mb-status-badge mb-status-badge--{{ charge.payment_status }}">
+                      {{ charge.payment_status|capitalize }}
+                    </span>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <div class="mb-summary__actions">
+    <a href="/medical-bills" class="mb-btn-back">← {{ 'Fill Out Another'|t }}</a>
+    <a href="/medical-bills/download-csv" class="mb-btn-download">⬇ {{ 'Download CSV'|t }}</a>
+  </div>
+
+</div>

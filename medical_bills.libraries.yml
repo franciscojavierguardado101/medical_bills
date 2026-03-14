@@ -1,0 +1,11 @@
+medical_bills:
+  version: 1.x
+  css:
+    theme:
+      css/medical-bills.css: {}
+  js:
+    js/medical-bills.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - core/drupalSettings

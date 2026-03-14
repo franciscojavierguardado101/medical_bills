@@ -1,0 +1,6 @@
+name: Medical Bills Tracker
+type: module
+description: Public-facing form to track patient medical visits and charges. Generates a downloadable CSV summary.
+core_version_requirement: ^10 || ^11
+package: Custom
+dependencies: []

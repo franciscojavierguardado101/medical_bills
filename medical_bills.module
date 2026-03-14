@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @file
+ * Medical Bills Tracker module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function medical_bills_theme($existing, $type, $theme, $path) {
+  return [
+    'medical_bills_summary' => [
+      'variables' => [
+        'patient' => [],
+        'visits' => [],
+        'total_billed' => '0.00',
+        'total_covered' => '0.00',
+        'total_owed' => '0.00',
+      ],
+      'template' => 'medical-bills-summary',
+    ],
+  ];
+}
